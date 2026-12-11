@@ -10,8 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -690,33 +688,95 @@
          JAVASCRIPT LOGIC & STATE MANAGEMENT (REAL-TIME CLOUD SYNC)
          ===================================================================== -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // =====================================================================
+        // RENDER IKON SVG RINGAN (BEBAS BLOKIR CDN & SELALU MUNCUL)
+        // =====================================================================
+        const SVG_ICONS = {
+            'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+            'book-open-check': '<path d="M8 3H2v15h7c1.7 0 3 1.3 3 3V7c0-2.2-1.8-4-4-4Z"/><path d="m16 12 2 2 4-4"/><path d="M22 6V3h-6c-2.2 0-4 1.8-4 4v14c0-1.7 1.3-3 3-3h7v-2.3"/>',
+            'clipboard-check': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+            'layout-grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+            'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+            'calendar-days': '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+            'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+            'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+            'check-check': '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+            'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+            'pen-square': '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/>',
+            'save': '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+            'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+            'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+            'search-x': '<path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+            'bar-chart-3': '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+            'folder-plus': '<path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+            'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+            'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+            'pencil': '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+            'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+            'user-plus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
+            'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+            'key-round': '<path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
+            'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+            'check': '<path d="M20 6 9 17l-5-5"/>',
+            'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+            'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+            'heart-pulse': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+            'circle-dashed': '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>'
+        };
+
+        function hydrateIcons() {
+            document.querySelectorAll('[data-lucide]').forEach(el => {
+                const name = el.getAttribute('data-lucide');
+                const inner = SVG_ICONS[name];
+                if (!inner) return;
+                const cls = el.getAttribute('class') || 'w-4 h-4';
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                svg.setAttribute('fill', 'none');
+                svg.setAttribute('stroke', 'currentColor');
+                svg.setAttribute('stroke-width', '2');
+                svg.setAttribute('stroke-linecap', 'round');
+                svg.setAttribute('stroke-linejoin', 'round');
+                svg.setAttribute('class', cls);
+                svg.innerHTML = inner;
+                el.replaceWith(svg);
+            });
+        }
 
         // =====================================================================
         // KONFIGURASI FIREBASE UNTUK HOSTING LUAR (VERCEL / NETLIFY)
-        // Tempelkan object firebaseConfig dari Firebase Console Anda di bawah ini
         // =====================================================================
-        const firebaseConfig = {
-  apiKey: "AIzaSyC93E2pyuHj-JpALjn5XoskoCWBaxhQAGA",
-  authDomain: "presensi-caberawit.firebaseapp.com",
-  projectId: "presensi-caberawit",
-  storageBucket: "presensi-caberawit.firebasestorage.app",
-  messagingSenderId: "857031533536",
-  appId: "1:857031533536:web:16b00774ee53145aea0185",
-  measurementId: "G-ZRRBB6SC85"
-};
+        const CUSTOM_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyC93E2pyuHj-JpALjn5XoskoCWBaxhQAGA",
+            authDomain: "presensi-caberawit.firebaseapp.com",
+            projectId: "presensi-caberawit",
+            storageBucket: "presensi-caberawit.firebasestorage.app",
+            messagingSenderId: "857031533536",
+            appId: "1:857031533536:web:16b00774ee53145aea0185",
+            measurementId: "G-ZRRBB6SC85"
+        };
 
         // Konfigurasi Cloud Environment
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'presensi-caberawit-vercel';
-        const resolvedFirebaseConfig = CUSTOM_FIREBASE_CONFIG || (typeof __firebase_config !== 'undefined' && __firebase_config ? JSON.parse(__firebase_config) : null);
-        const hasCloudConfig = Boolean(resolvedFirebaseConfig);
+        let envFirebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                envFirebaseConfig = JSON.parse(__firebase_config);
+            }
+        } catch (e) {}
+
+        const resolvedFirebaseConfig = (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey)
+            ? CUSTOM_FIREBASE_CONFIG
+            : envFirebaseConfig;
+        const hasCloudConfig = Boolean(resolvedFirebaseConfig && resolvedFirebaseConfig.apiKey);
+
         let db = null;
         let auth = null;
         let currentUser = null;
+        let firestoreFns = null;
         let isCloudReady = false;
         const TEACHER_PIN = '354313';
+        const LOCAL_STORAGE_KEY = 'presensi_caberawit_backup_v1';
 
         // Palet Warna Kategori Kelas
         const CATEGORY_COLORS = [
@@ -732,7 +792,6 @@
             return CATEGORY_COLORS.find(c => c.id === colorId) || CATEGORY_COLORS[0];
         }
 
-        // Helper mendapatkan tanggal hari ini format YYYY-MM-DD (waktu lokal)
         function getTodayStr() {
             const now = new Date();
             const offset = now.getTimezoneOffset();
@@ -748,7 +807,6 @@
             return local.toISOString().split('T')[0];
         }
 
-        // Kategori Kelas Default (PAUD - SD Kelas 6)
         const DEFAULT_CATEGORIES = [
             { id: 'cat_paud', name: 'PAUD / TK', color: 'emerald' },
             { id: 'cat_sd12', name: 'SD Kelas 1–2', color: 'blue' },
@@ -756,22 +814,16 @@
             { id: 'cat_sd56', name: 'SD Kelas 5–6', color: 'purple' }
         ];
 
-        // Data Contoh Awal (24 Santri Caberawit terbagi ke dalam Kategori Kelas)
         const DEFAULT_STUDENTS = [
-            // PAUD / TK
             { id: 's8', name: 'Ammar Hafidz Dzulfadhli', gender: 'L', categoryId: 'cat_paud' },
             { id: 's10', name: 'Daffa Dhiyaulhaq', gender: 'L', categoryId: 'cat_paud' },
             { id: 's15', name: 'Aqila Putri Salsabila', gender: 'P', categoryId: 'cat_paud' },
             { id: 's19', name: 'Kayla Syifa Nurlaila', gender: 'P', categoryId: 'cat_paud' },
-
-            // SD Kelas 1-2
             { id: 's5', name: 'Aji Nur Fadli', gender: 'L', categoryId: 'cat_sd12' },
             { id: 's7', name: 'Alfian Nasrullah', gender: 'L', categoryId: 'cat_sd12' },
             { id: 's11', name: 'Fadel Alfariz', gender: 'L', categoryId: 'cat_sd12' },
             { id: 's18', name: 'Hafsah Maulida', gender: 'P', categoryId: 'cat_sd12' },
             { id: 's21', name: 'Nadia Safira Putri', gender: 'P', categoryId: 'cat_sd12' },
-
-            // SD Kelas 3-4
             { id: 's2', name: 'Adil Arradit', gender: 'L', categoryId: 'cat_sd34' },
             { id: 's4', name: 'Agung Joko Pratama', gender: 'L', categoryId: 'cat_sd34' },
             { id: 's9', name: 'Bintang Arif Budiman', gender: 'L', categoryId: 'cat_sd34' },
@@ -779,8 +831,6 @@
             { id: 's16', name: 'Bilqis Nabila Rahma', gender: 'P', categoryId: 'cat_sd34' },
             { id: 's22', name: 'Qonita Zahra Kamila', gender: 'P', categoryId: 'cat_sd34' },
             { id: 's23', name: 'Salma Khoirunnisa', gender: 'P', categoryId: 'cat_sd34' },
-
-            // SD Kelas 5-6
             { id: 's1', name: 'Abdul Rahman Alhassan', gender: 'L', categoryId: 'cat_sd56' },
             { id: 's3', name: 'Aep Saepudin', gender: 'L', categoryId: 'cat_sd56' },
             { id: 's6', name: 'Akhlakul Karimah Zunnurainski', gender: 'L', categoryId: 'cat_sd56' },
@@ -791,8 +841,7 @@
             { id: 's24', name: 'Zahra Amalia Husna', gender: 'P', categoryId: 'cat_sd56' }
         ];
 
-        // State Aplikasi (In-Memory + Real-Time Sync)
-        let currentRole = 'parent'; // 'parent' | 'teacher'
+        let currentRole = 'parent';
         let categories = [...DEFAULT_CATEGORIES];
         let students = [...DEFAULT_STUDENTS];
         let attendanceRecords = {};
@@ -804,13 +853,38 @@
         let selectedManageCategoryId = 'cat_paud';
         let selectedModalColor = 'emerald';
 
-        // Status loading snapshot awal agar tidak menimpa data cloud yang sudah ada
         let loadedFlags = {
             categories: false,
             students: false,
             attendance: false,
             materi: false
         };
+
+        function saveLocalBackup() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+                    categories,
+                    students,
+                    attendanceRecords,
+                    materiRecords
+                }));
+            } catch (e) {}
+        }
+
+        function loadLocalBackup() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.categories) && parsed.categories.length > 0) categories = parsed.categories;
+                if (Array.isArray(parsed.students)) students = parsed.students;
+                if (parsed.attendanceRecords) attendanceRecords = parsed.attendanceRecords;
+                if (parsed.materiRecords) materiRecords = parsed.materiRecords;
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
 
         function updateSyncBadge(status, label) {
             const badge = document.getElementById('cloud-sync-badge');
@@ -819,15 +893,14 @@
                 badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/70';
                 badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${escapeHtml(label)}`;
             } else if (status === 'error') {
-                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-950/80 text-rose-300 border border-rose-700/70';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>${escapeHtml(label)}`;
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/80 text-amber-300 border border-amber-700/70';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${escapeHtml(label)}`;
             } else {
                 badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-amber-300 border border-slate-700';
                 badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>${escapeHtml(label)}`;
             }
         }
 
-        // Seed data contoh awal ke Cloud jika database masih kosong
         function buildDefaultAttendance() {
             const today = getTodayStr();
             const yesterday = getOffsetDateStr(-1);
@@ -871,8 +944,9 @@
         }
 
         async function seedInitialCloudData() {
-            if (!db || !currentUser) return;
+            if (!db || !currentUser || !firestoreFns) return;
             try {
+                const { doc, writeBatch } = firestoreFns;
                 const batch = writeBatch(db);
                 DEFAULT_CATEGORIES.forEach(cat => {
                     const ref = doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_categories', cat.id);
@@ -898,36 +972,40 @@
             }
         }
 
-        // Inisialisasi Cloud & Listener Real-Time (Semua Perangkat Sinkron)
         async function initCloudSync() {
-            attendanceRecords = buildDefaultAttendance();
-            materiRecords = buildDefaultMateri();
-
             if (!hasCloudConfig) {
-                updateSyncBadge('error', 'Menunggu Config Firebase');
+                updateSyncBadge('error', 'Mode Lokal');
                 return;
             }
 
             try {
-                const app = initializeApp(resolvedFirebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
+                const [appMod, authMod, fsMod] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+
+                firestoreFns = fsMod;
+                const app = appMod.initializeApp(resolvedFirebaseConfig);
+                auth = authMod.getAuth(app);
+                db = fsMod.getFirestore(app);
 
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
+                    await authMod.signInWithCustomToken(auth, __initial_auth_token);
                 } else {
-                    await signInAnonymously(auth);
+                    await authMod.signInAnonymously(auth);
                 }
 
                 currentUser = auth.currentUser;
                 if (!currentUser) {
-                    updateSyncBadge('error', 'Gagal Autentikasi');
+                    updateSyncBadge('error', 'Mode Lokal (Auth Gagal)');
                     return;
                 }
 
                 isCloudReady = true;
                 updateSyncBadge('connected', 'Live Cloud Sinkron');
 
+                const { collection, onSnapshot } = fsMod;
                 const catCol = collection(db, 'artifacts', appId, 'public', 'data', 'caberawit_categories');
                 const stuCol = collection(db, 'artifacts', appId, 'public', 'data', 'caberawit_students');
                 const attCol = collection(db, 'artifacts', appId, 'public', 'data', 'caberawit_attendance');
@@ -942,7 +1020,6 @@
                     }
                 };
 
-                // 1. Listener Kategori Kelas
                 onSnapshot(catCol, (snapshot) => {
                     const list = [];
                     snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -952,25 +1029,22 @@
                         selectedManageCategoryId = categories[0].id;
                     }
                     checkAndSeedIfEmpty();
+                    saveLocalBackup();
                     renderAll();
-                }, (error) => {
-                    console.error('Error listener kategori:', error);
-                    updateSyncBadge('error', 'Gangguan Koneksi');
+                }, () => {
+                    updateSyncBadge('error', 'Mode Lokal (Cek Rules Firebase)');
                 });
 
-                // 2. Listener Data Murid
                 onSnapshot(stuCol, (snapshot) => {
                     const list = [];
                     snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
                     students = list;
                     loadedFlags.students = true;
                     checkAndSeedIfEmpty();
+                    saveLocalBackup();
                     renderAll();
-                }, (error) => {
-                    console.error('Error listener murid:', error);
                 });
 
-                // 3. Listener Presensi Harian
                 onSnapshot(attCol, (snapshot) => {
                     const map = {};
                     snapshot.forEach(d => {
@@ -979,12 +1053,10 @@
                     });
                     attendanceRecords = map;
                     loadedFlags.attendance = true;
+                    saveLocalBackup();
                     renderAll();
-                }, (error) => {
-                    console.error('Error listener presensi:', error);
                 });
 
-                // 4. Listener Materi Harian
                 onSnapshot(matCol, (snapshot) => {
                     const map = {};
                     snapshot.forEach(d => {
@@ -992,31 +1064,32 @@
                     });
                     materiRecords = map;
                     loadedFlags.materi = true;
+                    saveLocalBackup();
                     renderMateriCard();
-                }, (error) => {
-                    console.error('Error listener materi:', error);
                 });
 
             } catch (err) {
-                console.error('Inisialisasi cloud gagal:', err);
-                updateSyncBadge('error', 'Offline');
+                updateSyncBadge('error', 'Mode Lokal (Offline)');
             }
         }
 
-        // Fungsi Helper Simpan ke Cloud
+        // Fungsi Helper Simpan ke Cloud + Backup Lokal
         async function saveCategoryToCloud(cat) {
-            if (!db || !currentUser) return;
+            saveLocalBackup();
+            if (!db || !currentUser || !firestoreFns) return;
             try {
+                const { doc, setDoc } = firestoreFns;
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_categories', cat.id), cat);
             } catch (err) {
                 console.error('Gagal menyimpan kategori:', err);
-                showToast('Gagal menyinkronkan kategori ke server', 'rose');
             }
         }
 
         async function deleteCategoryFromCloud(catId) {
-            if (!db || !currentUser) return;
+            saveLocalBackup();
+            if (!db || !currentUser || !firestoreFns) return;
             try {
+                const { doc, deleteDoc } = firestoreFns;
                 await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_categories', catId));
             } catch (err) {
                 console.error('Gagal menghapus kategori:', err);
@@ -1024,18 +1097,21 @@
         }
 
         async function saveStudentToCloud(student) {
-            if (!db || !currentUser) return;
+            saveLocalBackup();
+            if (!db || !currentUser || !firestoreFns) return;
             try {
+                const { doc, setDoc } = firestoreFns;
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_students', student.id), student);
             } catch (err) {
                 console.error('Gagal menyimpan murid:', err);
-                showToast('Gagal menyinkronkan data murid ke server', 'rose');
             }
         }
 
         async function deleteStudentFromCloud(studentId) {
-            if (!db || !currentUser) return;
+            saveLocalBackup();
+            if (!db || !currentUser || !firestoreFns) return;
             try {
+                const { doc, deleteDoc } = firestoreFns;
                 await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_students', studentId));
             } catch (err) {
                 console.error('Gagal menghapus murid:', err);
@@ -1043,8 +1119,10 @@
         }
 
         async function saveAttendanceDateToCloud(dateKey) {
-            if (!db || !currentUser) return;
+            saveLocalBackup();
+            if (!db || !currentUser || !firestoreFns) return;
             try {
+                const { doc, setDoc } = firestoreFns;
                 const statuses = attendanceRecords[dateKey] || {};
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_attendance', dateKey), {
                     statuses,
@@ -1052,13 +1130,14 @@
                 });
             } catch (err) {
                 console.error('Gagal menyimpan presensi:', err);
-                showToast('Gagal menyimpan absensi ke server', 'rose');
             }
         }
 
         async function saveMateriDateToCloud(dateKey) {
-            if (!db || !currentUser) return;
+            saveLocalBackup();
+            if (!db || !currentUser || !firestoreFns) return;
             try {
+                const { doc, setDoc } = firestoreFns;
                 const materi = materiRecords[dateKey];
                 if (!materi) return;
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_materi', dateKey), {
@@ -1067,7 +1146,6 @@
                 });
             } catch (err) {
                 console.error('Gagal menyimpan materi:', err);
-                showToast('Gagal menyimpan materi ke server', 'rose');
             }
         }
 
@@ -2141,8 +2219,15 @@
                 'Reset ke Data Contoh',
                 'Semua kategori kelas, data murid, dan riwayat presensi akan dikembalikan ke pengaturan awal (4 kategori kelas & 24 murid caberawit). Lanjutkan?',
                 async () => {
-                    if (db && currentUser) {
+                    categories = [...DEFAULT_CATEGORIES];
+                    students = [...DEFAULT_STUDENTS];
+                    attendanceRecords = buildDefaultAttendance();
+                    materiRecords = buildDefaultMateri();
+                    saveLocalBackup();
+
+                    if (db && currentUser && firestoreFns) {
                         try {
+                            const { doc, writeBatch } = firestoreFns;
                             const batch = writeBatch(db);
                             categories.forEach(c => batch.delete(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_categories', c.id)));
                             students.forEach(s => batch.delete(doc(db, 'artifacts', appId, 'public', 'data', 'caberawit_students', s.id)));
@@ -2153,11 +2238,6 @@
                         } catch (err) {
                             console.error('Gagal reset data cloud:', err);
                         }
-                    } else {
-                        categories = [...DEFAULT_CATEGORIES];
-                        students = [...DEFAULT_STUDENTS];
-                        attendanceRecords = buildDefaultAttendance();
-                        materiRecords = buildDefaultMateri();
                     }
                     selectedManageCategoryId = DEFAULT_CATEGORIES[0].id;
                     renderAll();
@@ -2241,9 +2321,10 @@
                 if (activeAdminView === 'report') renderAdminReport();
                 else if (selectedManageCategoryId) openManageCategory(selectedManageCategoryId);
             }
+            hydrateIcons();
         }
 
-        // Ekspos fungsi ke window agar event onclick/onsubmit HTML berjalan mulus di dalam <script type="module">
+        // Ekspos seluruh fungsi agar atribut onclick/onsubmit di HTML selalu berjalan
         Object.assign(window, {
             requestTeacherMode,
             closePinModal,
@@ -2283,13 +2364,20 @@
             mobileNavTo
         });
 
-        // Jalankan saat halaman dimuat
-        window.addEventListener('DOMContentLoaded', () => {
+        // Jalankan inisialisasi UI seketika saat modul dieksekusi
+        function bootstrapApp() {
+            const hasSaved = loadLocalBackup();
+            if (!hasSaved) {
+                attendanceRecords = buildDefaultAttendance();
+                materiRecords = buildDefaultMateri();
+            }
             syncDateInputs();
-            switchRole('parent'); // Default aman: Mode Orang Tua (Lihat Saja)
+            switchRole('parent');
+            hydrateIcons();
             initCloudSync();
-            lucide.createIcons();
-        });
+        }
+
+        bootstrapApp();
     </script>
 </body>
 </html>
