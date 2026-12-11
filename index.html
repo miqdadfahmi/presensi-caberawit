@@ -174,7 +174,7 @@
              KARTU MATERI & PENGAJAR PER KELAS HARI INI
              ================================================================= -->
         <section id="section-materi" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-            <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-4 sm:px-5 py-3 flex items-center justify-between gap-2 text-white">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-4 sm:px-5 py-3 flex items-center justify-between gap-2 text-white">
                 <div class="flex items-center gap-2">
                     <i data-lucide="book-open" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
                     <h3 class="text-sm sm:text-base font-bold tracking-tight">Materi & Pengajar Per Kelas</h3>
@@ -188,7 +188,7 @@
             </div>
 
             <!-- Tab Pemilih Kelas untuk Materi & Pengajar -->
-            <div id="materi-class-tabs" class="px-4 sm:px-5 pt-3 pb-2 bg-amber-50/40 border-b border-amber-100/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div id="materi-class-tabs" class="px-4 sm:px-5 pt-3 pb-2 bg-blue-50/40 border-b border-blue-100/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 <!-- Diisi dinamis oleh JS -->
             </div>
 
@@ -196,11 +196,8 @@
             <div id="materi-view-container" class="p-4 sm:p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span id="materi-display-class-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">
+                        <span id="materi-display-class-badge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-extrabold">
                             PAUD / TK
-                        </span>
-                        <span id="materi-display-category" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">
-                            Belum Diisi
                         </span>
                     </div>
                     <div id="materi-display-teacher" class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
@@ -216,44 +213,31 @@
             </div>
 
             <!-- Form Input Materi & Pengajar Per Kelas (Khusus Guru / Admin) -->
-            <form id="materi-edit-container" onsubmit="handleSaveMateri(event)" class="hidden p-4 sm:p-5 bg-amber-50/40 space-y-3 border-t border-amber-100">
-                <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-amber-200">
+            <form id="materi-edit-container" onsubmit="handleSaveMateri(event)" class="hidden p-4 sm:p-5 bg-blue-50/40 space-y-3 border-t border-blue-100">
+                <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-blue-200">
                     <span class="text-xs font-bold text-slate-500">Mengisi Materi & Pengajar Untuk:</span>
-                    <span id="materi-form-class-label" class="text-xs font-extrabold text-amber-700">PAUD / TK</span>
+                    <span id="materi-form-class-label" class="text-xs font-extrabold text-blue-700">PAUD / TK</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Guru / Pengajar Hari Ini *</label>
-                        <input type="text" id="materi-teacher-input" required placeholder="Contoh: Ustadz Ahmad / Ustadzah Siti"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Bidang / Kategori Materi</label>
-                        <select id="materi-category-input"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <option value="Al-Qur'an / Tilawati / Iqro">Al-Qur'an / Tilawati / Iqro</option>
-                            <option value="Hafalan Doa & Surat Pendek">Hafalan Doa & Surat Pendek</option>
-                            <option value="Akhlak & Adab Islami">Akhlak & Adab Islami</option>
-                            <option value="Ibadah Praktis (Wudhu & Sholat)">Ibadah Praktis (Wudhu & Sholat)</option>
-                            <option value="Kisah Nabi & Sirah">Kisah Nabi & Sirah</option>
-                        </select>
-                    </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Guru / Pengajar Hari Ini *</label>
+                    <input type="text" id="materi-teacher-input" required placeholder="Contoh: Ustadz Ahmad / Ustadzah Siti"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Judul / Pokok Bahasan Materi *</label>
                     <input type="text" id="materi-topic-input" required placeholder="Contoh: Hafalan Surat Al-Ma'un & Adab Terhadap Orang Tua"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan / PR Muraja'ah di Rumah (Opsional)</label>
                     <textarea id="materi-notes-input" rows="2" placeholder="Contoh: Mohon Ayah/Bunda menyimak hafalan ayat 1-3 di rumah sebelum pertemuan berikutnya."
-                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-1">
                     <button type="button" onclick="toggleMateriEditForm(false)" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">
                         Batal
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 shadow-xs flex items-center gap-1.5">
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-xs flex items-center gap-1.5">
                         <i data-lucide="save" class="w-3.5 h-3.5"></i>
                         <span>Simpan Materi Kelas</span>
                     </button>
@@ -1330,7 +1314,6 @@
                 if (classLabel) classLabel.textContent = getCategoryName(activeMateriCategoryId);
 
                 document.getElementById('materi-teacher-input').value = currentMateri.teacher || '';
-                document.getElementById('materi-category-input').value = currentMateri.category || 'Hafalan Doa & Surat Pendek';
                 document.getElementById('materi-topic-input').value = currentMateri.topic || '';
                 document.getElementById('materi-notes-input').value = currentMateri.notes || '';
 
@@ -1351,7 +1334,6 @@
             }
 
             const teacher = document.getElementById('materi-teacher-input').value.trim();
-            const category = document.getElementById('materi-category-input').value;
             const topic = document.getElementById('materi-topic-input').value.trim();
             const notes = document.getElementById('materi-notes-input').value.trim();
 
@@ -1363,14 +1345,13 @@
 
             materiRecords[selectedDate][activeMateriCategoryId] = {
                 teacher,
-                category,
                 topic,
                 notes
             };
             saveMateriDateToCloud(selectedDate);
             toggleMateriEditForm(false);
             renderAll();
-            showToast(`Materi & pengajar kelas ${getCategoryName(activeMateriCategoryId)} disimpan`, 'emerald');
+            showToast(`Materi & pengajar kelas ${getCategoryName(activeMateriCategoryId)} disimpan`, 'blue');
         }
 
         function renderMateriCard() {
@@ -1388,12 +1369,12 @@
                         <button type="button" onclick="selectMateriClass('${cat.id}')"
                             class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
                                 isSelected
-                                ? 'bg-amber-600 text-white shadow-2xs'
-                                : 'bg-white text-slate-600 border border-amber-200/80 hover:bg-amber-100/60'
+                                ? 'bg-blue-600 text-white shadow-2xs'
+                                : 'bg-white text-slate-600 border border-blue-200/80 hover:bg-blue-100/60'
                             }">
                             <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-white' : ''}" style="${isSelected ? '' : `background-color: ${colorMeta.hex}`}"></span>
                             <span>${escapeHtml(cat.name)}</span>
-                            ${hasData ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-emerald-200' : 'bg-emerald-500'}" title="Sudah diisi"></span>` : ''}
+                            ${hasData ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-sky-200' : 'bg-blue-500'}" title="Sudah diisi"></span>` : ''}
                         </button>
                     `;
                 }).join('');
@@ -1401,12 +1382,11 @@
 
             const materi = getClassMateri(selectedDate, activeMateriCategoryId);
             const classBadgeEl = document.getElementById('materi-display-class-badge');
-            const catEl = document.getElementById('materi-display-category');
             const teacherEl = document.getElementById('materi-display-teacher');
             const topicEl = document.getElementById('materi-display-topic');
             const notesEl = document.getElementById('materi-display-notes');
 
-            if (!catEl || !topicEl) return;
+            if (!topicEl) return;
 
             const activeCat = categories.find(c => c.id === activeMateriCategoryId);
             if (classBadgeEl && activeCat) {
@@ -1414,9 +1394,8 @@
             }
 
             if (materi && materi.topic) {
-                catEl.textContent = materi.category || 'Materi Pengajian';
                 teacherEl.innerHTML = materi.teacher
-                    ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Pengajar: ${escapeHtml(materi.teacher)}</span>`
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-100 font-bold">Pengajar: ${escapeHtml(materi.teacher)}</span>`
                     : '';
                 topicEl.textContent = materi.topic;
                 if (materi.notes) {
@@ -1426,7 +1405,6 @@
                     notesEl.classList.add('hidden');
                 }
             } else {
-                catEl.textContent = 'Belum Diisi';
                 teacherEl.innerHTML = `<span class="text-slate-400 italic">Pengajar belum diinput</span>`;
                 topicEl.textContent = `Belum ada catatan materi & pengajar untuk kelas ${activeCat ? activeCat.name : 'ini'} pada tanggal ini.`;
                 notesEl.classList.add('hidden');
@@ -1864,13 +1842,13 @@
                                 Pengajar: <span class="text-slate-900">${classMateri?.teacher ? escapeHtml(classMateri.teacher) : '<span class="text-slate-400 font-normal italic">Belum diisi</span>'}</span>
                             </span>
                             <span class="text-slate-300 hidden sm:inline">|</span>
-                            <span class="font-semibold text-amber-800 truncate">
+                            <span class="font-semibold text-blue-800 truncate">
                                 Materi: <span class="font-medium text-slate-700">${classMateri?.topic ? escapeHtml(classMateri.topic) : '<span class="text-slate-400 italic">Belum diisi</span>'}</span>
                             </span>
                         </div>
                         ${isTeacher ? `
                             <button type="button" onclick="quickEditClassMateri('${grp.categoryId}')"
-                                class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-[11px] transition shrink-0">
+                                class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-[11px] transition shrink-0">
                                 + Input Guru & Materi
                             </button>
                         ` : ''}
