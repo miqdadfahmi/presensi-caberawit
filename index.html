@@ -67,7 +67,7 @@
             <!-- Tombol Switcher Mode -->
             <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-lg border border-slate-700">
                 <button type="button" id="btn-role-parent" onclick="switchRole('parent')"
-                    class="px-2.5 py-1 rounded-md font-semibold bg-sky-500 text-white shadow-sm transition">
+                    class="px-2.5 py-1 rounded-md font-semibold bg-sky-500 text-white shadow-xs transition">
                     Orang Tua
                 </button>
                 <button type="button" id="btn-role-teacher" onclick="requestTeacherMode()"
@@ -86,7 +86,7 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Brand / Logo -->
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-xs shrink-0">
                     <i data-lucide="book-open-check" class="w-5 h-5"></i>
                 </div>
                 <div class="truncate">
@@ -101,12 +101,12 @@
 
             <!-- Navigasi Halaman (Desktop & Tablet) -->
             <nav class="hidden sm:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60 shrink-0">
-                <button id="nav-attendance-btn" onclick="switchView('attendance')"
+                <button type="button" id="nav-attendance-btn" onclick="switchView('attendance')"
                     class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150 bg-white text-slate-900 shadow-xs flex items-center gap-1.5">
                     <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-600"></i>
                     <span>Presensi & Materi</span>
                 </button>
-                <button id="btn-open-admin" onclick="switchView('admin')"
+                <button type="button" id="btn-open-admin" onclick="switchView('admin')"
                     class="hidden px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150 text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
                     <i data-lucide="layout-grid" class="w-4 h-4 text-blue-600"></i>
                     <span>Panel Admin</span>
@@ -129,7 +129,7 @@
                 <div>
                     <p class="text-xs sm:text-sm font-bold text-sky-950">Tampilan Laporan Orang Tua / Wali Santri</p>
                     <p class="text-[11px] sm:text-xs text-sky-800 mt-0.5 leading-relaxed">
-                        Anda dapat memantau kehadiran harian dan materi pengajian anak. Ketuk nama anak untuk melihat riwayat kehadirannya.
+                        Anda dapat memantau kehadiran harian, guru pengajar, dan materi pengajian tiap kelas. Ketuk nama anak untuk melihat riwayat kehadirannya.
                     </p>
                 </div>
             </div>
@@ -148,21 +148,21 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200/70 w-full sm:w-auto justify-between sm:justify-start">
-                    <button onclick="changeDate(-1)" title="Hari Sebelumnya" class="p-2 hover:bg-white rounded-lg text-slate-600 transition">
+                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200/70 w-full sm:w-auto justify-between">
+                    <button type="button" onclick="changeDate(-1)" title="Hari Sebelumnya" class="p-2 hover:bg-white rounded-lg text-slate-600 transition shrink-0">
                         <i data-lucide="chevron-left" class="w-4 h-4"></i>
                     </button>
                     <input type="date" id="attendance-date-picker" onchange="handleDateChange(this.value)"
-                        class="bg-transparent text-xs sm:text-sm font-semibold text-slate-800 px-2 py-1 focus:outline-none cursor-pointer">
-                    <button onclick="changeDate(1)" title="Hari Berikutnya" class="p-2 hover:bg-white rounded-lg text-slate-600 transition">
+                        class="bg-transparent text-xs sm:text-sm font-semibold text-slate-800 px-1 py-1 focus:outline-none cursor-pointer text-center min-w-0 flex-1 sm:flex-initial">
+                    <button type="button" onclick="changeDate(1)" title="Hari Berikutnya" class="p-2 hover:bg-white rounded-lg text-slate-600 transition shrink-0">
                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </button>
                 </div>
                 <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <button onclick="setToday()" class="flex-1 sm:flex-initial px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <button type="button" onclick="setToday()" class="flex-1 sm:flex-initial px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                         Hari Ini
                     </button>
-                    <button id="btn-mark-all-present" onclick="markAllPresent()" class="hidden flex-1 sm:flex-initial px-3.5 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition flex items-center justify-center gap-1.5">
+                    <button type="button" id="btn-mark-all-present" onclick="markAllPresent()" class="hidden flex-1 sm:flex-initial px-3.5 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition flex items-center justify-center gap-1.5">
                         <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
                         <span>Hadirkan Semua</span>
                     </button>
@@ -171,46 +171,60 @@
         </section>
 
         <!-- =================================================================
-             KARTU MATERI PENGAJIAN HARI INI (DILIHAT ORANG TUA & DIISI GURU)
+             KARTU MATERI & PENGAJAR PER KELAS HARI INI
              ================================================================= -->
         <section id="section-materi" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-4 sm:px-5 py-3 flex items-center justify-between gap-2 text-white">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="book-open" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                    <h3 class="text-sm sm:text-base font-bold tracking-tight">Materi Pengajian Hari Ini</h3>
+                    <i data-lucide="book-open" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+                    <h3 class="text-sm sm:text-base font-bold tracking-tight">Materi & Pengajar Per Kelas</h3>
                 </div>
-                <!-- Tombol Edit Materi (Hanya Tampil di Mode Guru) -->
-                <button id="btn-toggle-materi-edit" onclick="toggleMateriEditForm()"
-                    class="hidden px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold backdrop-blur-xs transition flex items-center gap-1.5">
+                <!-- Tombol Edit Materi Kelas Terpilih (Hanya Tampil di Mode Guru) -->
+                <button type="button" id="btn-toggle-materi-edit" onclick="toggleMateriEditForm()"
+                    class="hidden px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold backdrop-blur-xs transition flex items-center gap-1.5 shrink-0">
                     <i data-lucide="pen-square" class="w-3.5 h-3.5"></i>
-                    <span>Isi / Edit Materi</span>
+                    <span>Isi / Edit Kelas Ini</span>
                 </button>
             </div>
 
-            <!-- Tampilan Baca Materi (Untuk Orang Tua & Guru) -->
+            <!-- Tab Pemilih Kelas untuk Materi & Pengajar -->
+            <div id="materi-class-tabs" class="px-4 sm:px-5 pt-3 pb-2 bg-amber-50/40 border-b border-amber-100/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <!-- Tampilan Baca Materi Per Kelas (Untuk Orang Tua & Guru) -->
             <div id="materi-view-container" class="p-4 sm:p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                     <div class="flex flex-wrap items-center gap-2">
+                        <span id="materi-display-class-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">
+                            PAUD / TK
+                        </span>
                         <span id="materi-display-category" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">
                             Belum Diisi
                         </span>
-                        <span id="materi-display-teacher" class="text-xs font-medium text-slate-500"></span>
+                    </div>
+                    <div id="materi-display-teacher" class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                        <!-- Nama guru pengajar kelas ini -->
                     </div>
                 </div>
                 <div class="mt-3 space-y-1.5">
                     <h4 id="materi-display-topic" class="text-sm sm:text-base font-bold text-slate-900">
-                        Belum ada catatan materi yang diinput untuk tanggal ini.
+                        Belum ada catatan materi yang diinput untuk kelas ini.
                     </h4>
                     <p id="materi-display-notes" class="text-xs sm:text-sm text-slate-600 leading-relaxed hidden"></p>
                 </div>
             </div>
 
-            <!-- Form Input Materi (Khusus Guru / Admin) -->
+            <!-- Form Input Materi & Pengajar Per Kelas (Khusus Guru / Admin) -->
             <form id="materi-edit-container" onsubmit="handleSaveMateri(event)" class="hidden p-4 sm:p-5 bg-amber-50/40 space-y-3 border-t border-amber-100">
+                <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-amber-200">
+                    <span class="text-xs font-bold text-slate-500">Mengisi Materi & Pengajar Untuk:</span>
+                    <span id="materi-form-class-label" class="text-xs font-extrabold text-amber-700">PAUD / TK</span>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Ustadz / Ustadzah Pengajar</label>
-                        <input type="text" id="materi-teacher-input" placeholder="Contoh: Ustadz Ahmad / Ustadzah Siti"
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Guru / Pengajar Hari Ini *</label>
+                        <input type="text" id="materi-teacher-input" required placeholder="Contoh: Ustadz Ahmad / Ustadzah Siti"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
@@ -241,7 +255,7 @@
                     </button>
                     <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 shadow-xs flex items-center gap-1.5">
                         <i data-lucide="save" class="w-3.5 h-3.5"></i>
-                        <span>Simpan Materi</span>
+                        <span>Simpan Materi Kelas</span>
                     </button>
                 </div>
             </form>
@@ -311,19 +325,17 @@
                 <input type="text" id="search-input" oninput="renderAttendanceLists()"
                     placeholder="Cari nama anak untuk melihat atau input absen..."
                     class="w-full pl-12 pr-10 py-3 sm:py-3.5 bg-white border border-slate-200/90 rounded-2xl text-sm text-slate-800 placeholder:text-slate-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition">
-                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                <button type="button" id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <!-- Bar Filter Kategori Kelas & Mode Pengelompokan -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <!-- Filter Pills Kategori Kelas (Terisi Dinamis dari Admin) -->
                 <div id="dynamic-category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                     <!-- Diisi oleh JS -->
                 </div>
 
-                <!-- Pilihan Kelompokkan Berdasarkan: Kategori Kelas vs Jenis Kelamin -->
                 <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl self-start sm:self-auto shrink-0">
                     <button type="button" id="group-by-category-btn" onclick="setGroupingMode('category')"
                         class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900 shadow-2xs transition">
@@ -348,34 +360,32 @@
                 <i data-lucide="search-x" class="w-6 h-6"></i>
             </div>
             <h4 class="text-base font-bold text-slate-800">Nama santri tidak ditemukan</h4>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">Coba kata kunci pencarian lain atau pilih filter "Semua Kelas".</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Coba kata kunci pencarian lain atau pilih filter "Semua Kategori".</p>
         </div>
 
     </main>
 
     <!-- =====================================================================
-         HALAMAN 2: PANEL ADMIN (SESUAI REFERENSI SCREENSHOT PANEL ADMIN)
+         HALAMAN 2: PANEL ADMIN (LAPORAN & KELOLA KATEGORI & MURID)
          ===================================================================== -->
     <section id="view-admin" class="hidden flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto animate-fade-in">
         <!-- Sidebar Kiri Panel Admin -->
         <aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200/80 p-3 sm:p-4 shrink-0">
             <div class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-                <!-- Menu Laporan Kehadiran -->
-                <button id="admin-tab-report" onclick="setAdminTab('report')"
+                <button type="button" id="admin-tab-report" onclick="setAdminTab('report')"
                     class="admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left">
                     <i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-600 shrink-0"></i>
                     <span>Laporan Kehadiran</span>
                 </button>
 
-                <!-- Menu Tambah Kategori -->
-                <button id="admin-tab-add-category" onclick="openCategoryModal()"
+                <button type="button" id="admin-tab-add-category" onclick="openCategoryModal()"
                     class="admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left">
                     <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                     <span>Tambah Kategori</span>
                 </button>
             </div>
 
-            <!-- Daftar Kategori Kelas di Sidebar (Seperti Screenshot) -->
+            <!-- Daftar Kategori Kelas di Sidebar -->
             <div class="mt-3 lg:mt-6 pt-3 lg:pt-4 border-t border-slate-100">
                 <div class="px-2 mb-2 flex items-center justify-between">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kategori Kelas</span>
@@ -388,11 +398,11 @@
 
             <!-- Utilitas Ekspor & Kembali di Bawah Sidebar (Desktop) -->
             <div class="hidden lg:block mt-8 pt-4 border-t border-slate-100 space-y-2">
-                <button onclick="exportToCSV()" class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition flex items-center justify-center gap-1.5">
+                <button type="button" onclick="exportToCSV()" class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition flex items-center justify-center gap-1.5">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
                     <span>Unduh Rekap CSV</span>
                 </button>
-                <button onclick="switchView('attendance')" class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5">
+                <button type="button" onclick="switchView('attendance')" class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                     <span>Kembali ke Presensi</span>
                 </button>
@@ -402,7 +412,7 @@
         <!-- Konten Utama Panel Admin -->
         <div class="flex-1 p-3 sm:p-6 lg:p-8 space-y-6 bg-[#f8fafc] min-w-0">
 
-            <!-- SUB-VIEW A: LAPORAN KEHADIRAN (4 KOLOM STATUS) -->
+            <!-- SUB-VIEW A: LAPORAN KEHADIRAN -->
             <div id="admin-content-report" class="space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -412,30 +422,28 @@
                     <div class="flex items-center gap-2">
                         <input type="date" id="admin-date-picker" onchange="handleDateChange(this.value)"
                             class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-2xs focus:outline-none">
-                        <button onclick="exportToCSV()" class="lg:hidden px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 flex items-center gap-1">
+                        <button type="button" onclick="exportToCSV()" class="lg:hidden px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 flex items-center gap-1">
                             <i data-lucide="download" class="w-3.5 h-3.5"></i>
                             <span>CSV</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Kontainer Kartu Laporan Per Kategori Kelas -->
                 <div id="admin-report-cards-container" class="space-y-6">
                     <!-- Diisi dinamis oleh JS -->
                 </div>
             </div>
 
-            <!-- SUB-VIEW B: KELOLA KATEGORI & MURID (SESUAI SCREENSHOT KELOLA KATEGORI) -->
+            <!-- SUB-VIEW B: KELOLA KATEGORI & MURID -->
             <div id="admin-content-manage-category" class="hidden">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 lg:p-7 shadow-xs space-y-5">
-                    <!-- Header Kelola Kategori (Judul + Tombol Edit Kategori + Tombol Hapus Kategori) -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div>
                             <div class="flex items-center gap-2.5 flex-wrap">
                                 <h2 id="manage-category-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-600">
                                     Kelola: PAUD / TK
                                 </h2>
-                                <button onclick="openEditCurrentCategoryModal()" title="Ubah Nama / Warna Kategori"
+                                <button type="button" onclick="openEditCurrentCategoryModal()" title="Ubah Nama / Warna Kategori"
                                     class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
                                     <i data-lucide="pencil" class="w-4 h-4"></i>
                                 </button>
@@ -445,14 +453,13 @@
                             </p>
                         </div>
 
-                        <button onclick="deleteCurrentCategory()"
+                        <button type="button" onclick="deleteCurrentCategory()"
                             class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-1.5 shrink-0">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                             <span>Hapus Kategori</span>
                         </button>
                     </div>
 
-                    <!-- Form Input Tambah Murid Baru (Sesuai Layout Screenshot: Input Lebar + Gender + Tombol Biru) -->
                     <form onsubmit="handleAddStudentToCategory(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                         <input type="text" id="new-student-name-input" required placeholder="Nama Murid Baru..."
                             class="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
@@ -468,14 +475,12 @@
                         </button>
                     </form>
 
-                    <!-- Daftar Kartu Murid di dalam Kategori Ini (Sesuai Screenshot: Baris Kartu Putih dengan Edit & Hapus di Kanan) -->
                     <div id="manage-category-students-list" class="space-y-2.5 pt-1">
                         <!-- Diisi secara dinamis oleh JS -->
                     </div>
 
-                    <!-- Reset Data Contoh (Opsional di Bawah) -->
                     <div class="pt-4 border-t border-slate-100 flex justify-end">
-                        <button onclick="confirmResetDemoData()" class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition">
+                        <button type="button" onclick="confirmResetDemoData()" class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition">
                             Reset semua data ke contoh awal
                         </button>
                     </div>
@@ -489,15 +494,15 @@
          BOTTOM NAVIGATION BAR KHUSUS HP (MOBILE-FIRST ACCESS)
          ===================================================================== -->
     <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 px-2 py-1.5 flex items-center justify-around shadow-lg">
-        <button onclick="mobileNavTo('attendance')" id="mob-nav-attendance" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-emerald-600 font-bold text-[11px] gap-0.5">
+        <button type="button" onclick="mobileNavTo('attendance')" id="mob-nav-attendance" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-emerald-600 font-bold text-[11px] gap-0.5">
             <i data-lucide="clipboard-check" class="w-5 h-5"></i>
             <span>Presensi</span>
         </button>
-        <button onclick="mobileNavTo('materi')" id="mob-nav-materi" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px] gap-0.5">
+        <button type="button" onclick="mobileNavTo('materi')" id="mob-nav-materi" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px] gap-0.5">
             <i data-lucide="book-open" class="w-5 h-5"></i>
-            <span>Materi Hari Ini</span>
+            <span>Materi & Guru</span>
         </button>
-        <button onclick="mobileNavTo('admin')" id="mob-nav-admin" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px] gap-0.5">
+        <button type="button" onclick="mobileNavTo('admin')" id="mob-nav-admin" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px] gap-0.5">
             <i data-lucide="shield-check" class="w-5 h-5"></i>
             <span>Panel Guru</span>
         </button>
@@ -510,7 +515,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-in">
             <div class="flex items-center justify-between mb-4">
                 <h3 id="category-modal-title" class="text-lg font-extrabold text-slate-900">Tambah Kategori Kelas</h3>
-                <button onclick="closeCategoryModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                <button type="button" onclick="closeCategoryModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -543,13 +548,13 @@
     </div>
 
     <!-- =====================================================================
-         MODAL EDIT DATA MURID (NAMA, JENIS KELAMIN, PINDAH KATEGORI KELAS)
+         MODAL EDIT DATA MURID
          ===================================================================== -->
     <div id="edit-student-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-in">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-extrabold text-slate-900">Edit Data Murid</h3>
-                <button onclick="closeEditStudentModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                <button type="button" onclick="closeEditStudentModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -628,7 +633,7 @@
                     <h3 id="detail-student-name" class="text-lg font-extrabold text-slate-900 mt-1.5">Nama Santri</h3>
                     <p id="detail-student-gender" class="text-xs text-slate-500">Laki-Laki</p>
                 </div>
-                <button onclick="closeStudentDetail()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                <button type="button" onclick="closeStudentDetail()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -657,14 +662,14 @@
                 <div id="detail-history-list" class="max-h-52 overflow-y-auto space-y-2 pr-1"></div>
             </div>
 
-            <button onclick="closeStudentDetail()" class="mt-5 w-full py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <button type="button" onclick="closeStudentDetail()" class="mt-5 w-full py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                 Tutup
             </button>
         </div>
     </div>
 
     <!-- =====================================================================
-         CUSTOM CONFIRMATION MODAL (PENGGANTI ALERT/CONFIRM) & TOAST
+         CUSTOM CONFIRMATION MODAL & TOAST
          ===================================================================== -->
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 animate-fade-in">
@@ -676,8 +681,8 @@
             </div>
             <p id="confirm-modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin?</p>
             <div class="flex items-center justify-end gap-2.5">
-                <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
-                <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-xs transition">Ya, Lanjutkan</button>
+                <button type="button" id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
+                <button type="button" id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-xs transition">Ya, Lanjutkan</button>
             </div>
         </div>
     </div>
@@ -689,8 +694,19 @@
          ===================================================================== -->
     <script type="module">
         // =====================================================================
-        // RENDER IKON SVG RINGAN (BEBAS BLOKIR CDN & SELALU MUNCUL)
+        // KONFIGURASI FIREBASE UNTUK HOSTING LUAR (VERCEL / NETLIFY)
         // =====================================================================
+        const CUSTOM_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyC93E2pyuHj-JpALjn5XoskoCWBaxhQAGA",
+            authDomain: "presensi-caberawit.firebaseapp.com",
+            projectId: "presensi-caberawit",
+            storageBucket: "presensi-caberawit.firebasestorage.app",
+            messagingSenderId: "857031533536",
+            appId: "1:857031533536:web:16b00774ee53145aea0185",
+            measurementId: "G-ZRRBB6SC85"
+        };
+
+        // Penyisip Ikon SVG Bawaan (Tidak bergantung pada CDN luar)
         const SVG_ICONS = {
             'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
             'book-open-check': '<path d="M8 3H2v15h7c1.7 0 3 1.3 3 3V7c0-2.2-1.8-4-4-4Z"/><path d="m16 12 2 2 4-4"/><path d="M22 6V3h-6c-2.2 0-4 1.8-4 4v14c0-1.7 1.3-3 3-3h7v-2.3"/>',
@@ -717,15 +733,15 @@
             'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
             'key-round': '<path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
             'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-            'check': '<path d="M20 6 9 17l-5-5"/>',
             'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
             'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
             'heart-pulse': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
-            'circle-dashed': '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>'
+            'circle-dashed': '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+            'check': '<path d="M20 6 9 17l-5-5"/>'
         };
 
         function hydrateIcons() {
-            document.querySelectorAll('[data-lucide]').forEach(el => {
+            document.querySelectorAll('i[data-lucide]').forEach(el => {
                 const name = el.getAttribute('data-lucide');
                 const inner = SVG_ICONS[name];
                 if (!inner) return;
@@ -742,19 +758,6 @@
                 el.replaceWith(svg);
             });
         }
-
-        // =====================================================================
-        // KONFIGURASI FIREBASE UNTUK HOSTING LUAR (VERCEL / NETLIFY)
-        // =====================================================================
-        const CUSTOM_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyC93E2pyuHj-JpALjn5XoskoCWBaxhQAGA",
-            authDomain: "presensi-caberawit.firebaseapp.com",
-            projectId: "presensi-caberawit",
-            storageBucket: "presensi-caberawit.firebasestorage.app",
-            messagingSenderId: "857031533536",
-            appId: "1:857031533536:web:16b00774ee53145aea0185",
-            measurementId: "G-ZRRBB6SC85"
-        };
 
         // Konfigurasi Cloud Environment
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'presensi-caberawit-vercel';
@@ -774,9 +777,8 @@
         let auth = null;
         let currentUser = null;
         let firestoreFns = null;
-        let isCloudReady = false;
         const TEACHER_PIN = '354313';
-        const LOCAL_STORAGE_KEY = 'presensi_caberawit_backup_v1';
+        const LOCAL_STORAGE_KEY = 'presensi_caberawit_backup_v2';
 
         // Palet Warna Kategori Kelas
         const CATEGORY_COLORS = [
@@ -819,11 +821,13 @@
             { id: 's10', name: 'Daffa Dhiyaulhaq', gender: 'L', categoryId: 'cat_paud' },
             { id: 's15', name: 'Aqila Putri Salsabila', gender: 'P', categoryId: 'cat_paud' },
             { id: 's19', name: 'Kayla Syifa Nurlaila', gender: 'P', categoryId: 'cat_paud' },
+
             { id: 's5', name: 'Aji Nur Fadli', gender: 'L', categoryId: 'cat_sd12' },
             { id: 's7', name: 'Alfian Nasrullah', gender: 'L', categoryId: 'cat_sd12' },
             { id: 's11', name: 'Fadel Alfariz', gender: 'L', categoryId: 'cat_sd12' },
             { id: 's18', name: 'Hafsah Maulida', gender: 'P', categoryId: 'cat_sd12' },
             { id: 's21', name: 'Nadia Safira Putri', gender: 'P', categoryId: 'cat_sd12' },
+
             { id: 's2', name: 'Adil Arradit', gender: 'L', categoryId: 'cat_sd34' },
             { id: 's4', name: 'Agung Joko Pratama', gender: 'L', categoryId: 'cat_sd34' },
             { id: 's9', name: 'Bintang Arif Budiman', gender: 'L', categoryId: 'cat_sd34' },
@@ -831,6 +835,7 @@
             { id: 's16', name: 'Bilqis Nabila Rahma', gender: 'P', categoryId: 'cat_sd34' },
             { id: 's22', name: 'Qonita Zahra Kamila', gender: 'P', categoryId: 'cat_sd34' },
             { id: 's23', name: 'Salma Khoirunnisa', gender: 'P', categoryId: 'cat_sd34' },
+
             { id: 's1', name: 'Abdul Rahman Alhassan', gender: 'L', categoryId: 'cat_sd56' },
             { id: 's3', name: 'Aep Saepudin', gender: 'L', categoryId: 'cat_sd56' },
             { id: 's6', name: 'Akhlakul Karimah Zunnurainski', gender: 'L', categoryId: 'cat_sd56' },
@@ -841,6 +846,7 @@
             { id: 's24', name: 'Zahra Amalia Husna', gender: 'P', categoryId: 'cat_sd56' }
         ];
 
+        // State Aplikasi
         let currentRole = 'parent';
         let categories = [...DEFAULT_CATEGORIES];
         let students = [...DEFAULT_STUDENTS];
@@ -848,6 +854,7 @@
         let materiRecords = {};
         let selectedDate = getTodayStr();
         let activeCategoryFilter = 'ALL';
+        let activeMateriCategoryId = 'cat_paud';
         let groupingMode = 'category';
         let activeAdminView = 'report';
         let selectedManageCategoryId = 'cat_paud';
@@ -929,18 +936,49 @@
             const yesterday = getOffsetDateStr(-1);
             return {
                 [today]: {
-                    teacher: 'Ustadz Ahmad Fauzi & Ustadzah Rahma',
-                    category: 'Hafalan Doa & Surat Pendek',
-                    topic: 'Hafalan Surat Al-Fil (Ayat 1–5) & Adab Sebelum Makan',
-                    notes: 'Alhamdulillah santri PAUD–TK belajar doa sebelum makan dengan gerakan, sedangkan kelas SD 1–6 menyetorkan hafalan Surat Al-Fil. Mohon Ayah/Bunda mendampingi muraja’ah di rumah.'
+                    'cat_paud': {
+                        teacher: 'Ustadzah Rahma & Ustadzah Nisa',
+                        category: 'Hafalan Doa & Surat Pendek',
+                        topic: 'Doa Sebelum & Sesudah Makan + Tepuk Islami',
+                        notes: 'Santri PAUD/TK mempraktikkan doa makan dengan gerakan ceria dan adab cuci tangan.'
+                    },
+                    'cat_sd12': {
+                        teacher: 'Ustadz Ahmad Fauzi',
+                        category: "Al-Qur'an / Tilawati / Iqro",
+                        topic: 'Iqro Jilid 2–3 & Hafalan Surat Al-Kautsar',
+                        notes: 'Mohon Ayah/Bunda menyimak bacaan panjang-pendek (mad) di rumah.'
+                    },
+                    'cat_sd34': {
+                        teacher: 'Ustadz Ridwan Hakim',
+                        category: 'Ibadah Praktis (Wudhu & Sholat)',
+                        topic: 'Bacaan Ruku, I’tidal, dan Sujud dalam Sholat',
+                        notes: 'Latihan tuma’ninah saat perpindahan gerakan sholat berjamaah.'
+                    },
+                    'cat_sd56': {
+                        teacher: 'Ustadz Salman Al-Farisi',
+                        category: 'Akhlak & Adab Islami',
+                        topic: 'Hafalan Surat Al-Fil (Ayat 1–5) & Adab Pergaulan',
+                        notes: 'Setoran hafalan ayat 1–5 lancar, pertemuan depan lanjut tadabbur artinya.'
+                    }
                 },
                 [yesterday]: {
-                    teacher: 'Ustadz Ridwan Hakim',
-                    category: 'Ibadah Praktis (Wudhu & Sholat)',
-                    topic: 'Praktik Urutan Rukun Wudhu yang Benar',
-                    notes: 'Anak-anak mempraktikkan tata cara membasuh wajah, tangan hingga siku, dan mengusap kepala secara tertib.'
+                    'cat_paud': {
+                        teacher: 'Ustadzah Rahma',
+                        category: 'Kisah Nabi & Sirah',
+                        topic: 'Kisah Kelahiran Nabi Muhammad SAW',
+                        notes: 'Anak-anak mendengarkan kisah pasukan gajah dengan antusias.'
+                    }
                 }
             };
+        }
+
+        function getClassMateri(dateKey, categoryId) {
+            const dayData = materiRecords[dateKey];
+            if (!dayData) return null;
+            if (dayData.topic && !dayData[categoryId]) {
+                return dayData;
+            }
+            return dayData[categoryId] || null;
         }
 
         async function seedInitialCloudData() {
@@ -974,7 +1012,7 @@
 
         async function initCloudSync() {
             if (!hasCloudConfig) {
-                updateSyncBadge('error', 'Mode Lokal');
+                updateSyncBadge('error', 'Mode Lokal (Isi apiKey)');
                 return;
             }
 
@@ -1002,7 +1040,6 @@
                     return;
                 }
 
-                isCloudReady = true;
                 updateSyncBadge('connected', 'Live Cloud Sinkron');
 
                 const { collection, onSnapshot } = fsMod;
@@ -1031,7 +1068,8 @@
                     checkAndSeedIfEmpty();
                     saveLocalBackup();
                     renderAll();
-                }, () => {
+                }, (error) => {
+                    console.error('Error listener kategori:', error);
                     updateSyncBadge('error', 'Mode Lokal (Cek Rules Firebase)');
                 });
 
@@ -1043,6 +1081,8 @@
                     checkAndSeedIfEmpty();
                     saveLocalBackup();
                     renderAll();
+                }, (error) => {
+                    console.error('Error listener murid:', error);
                 });
 
                 onSnapshot(attCol, (snapshot) => {
@@ -1055,6 +1095,8 @@
                     loadedFlags.attendance = true;
                     saveLocalBackup();
                     renderAll();
+                }, (error) => {
+                    console.error('Error listener presensi:', error);
                 });
 
                 onSnapshot(matCol, (snapshot) => {
@@ -1065,15 +1107,17 @@
                     materiRecords = map;
                     loadedFlags.materi = true;
                     saveLocalBackup();
-                    renderMateriCard();
+                    renderAll();
+                }, (error) => {
+                    console.error('Error listener materi:', error);
                 });
 
             } catch (err) {
-                updateSyncBadge('error', 'Mode Lokal (Offline)');
+                console.error('Inisialisasi cloud gagal:', err);
+                updateSyncBadge('error', 'Mode Lokal (Cek Auth Domain)');
             }
         }
 
-        // Fungsi Helper Simpan ke Cloud + Backup Lokal
         async function saveCategoryToCloud(cat) {
             saveLocalBackup();
             if (!db || !currentUser || !firestoreFns) return;
@@ -1245,16 +1289,35 @@
             }
 
             renderAll();
-            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         // =====================================================================
-        // PENGELOLA MATERI PENGAJIAN HARIAN (INPUT GURU & TAMPILAN ORANG TUA)
+        // PENGELOLA MATERI & PENGAJAR PER KELAS (INPUT GURU & TAMPILAN ORANG TUA)
         // =====================================================================
+        function selectMateriClass(categoryId) {
+            activeMateriCategoryId = categoryId;
+            toggleMateriEditForm(false);
+            renderMateriCard();
+            hydrateIcons();
+        }
+
+        function quickEditClassMateri(categoryId) {
+            activeMateriCategoryId = categoryId;
+            renderMateriCard();
+            toggleMateriEditForm(true);
+            const sectionEl = document.getElementById('section-materi');
+            if (sectionEl) sectionEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            hydrateIcons();
+        }
+
         function toggleMateriEditForm(forceState) {
             const formContainer = document.getElementById('materi-edit-container');
             const viewContainer = document.getElementById('materi-view-container');
             if (!formContainer || !viewContainer) return;
+
+            if (!categories.some(c => c.id === activeMateriCategoryId) && categories.length > 0) {
+                activeMateriCategoryId = categories[0].id;
+            }
 
             const shouldShow = typeof forceState === 'boolean' ? forceState : formContainer.classList.contains('hidden');
             if (shouldShow) {
@@ -1262,7 +1325,10 @@
                     showToast('Masuk ke Mode Guru untuk mengisi materi.', 'blue');
                     return;
                 }
-                const currentMateri = materiRecords[selectedDate] || {};
+                const currentMateri = getClassMateri(selectedDate, activeMateriCategoryId) || {};
+                const classLabel = document.getElementById('materi-form-class-label');
+                if (classLabel) classLabel.textContent = getCategoryName(activeMateriCategoryId);
+
                 document.getElementById('materi-teacher-input').value = currentMateri.teacher || '';
                 document.getElementById('materi-category-input').value = currentMateri.category || 'Hafalan Doa & Surat Pendek';
                 document.getElementById('materi-topic-input').value = currentMateri.topic || '';
@@ -1280,27 +1346,61 @@
             e.preventDefault();
             if (currentRole !== 'teacher') return;
 
+            if (!categories.some(c => c.id === activeMateriCategoryId) && categories.length > 0) {
+                activeMateriCategoryId = categories[0].id;
+            }
+
             const teacher = document.getElementById('materi-teacher-input').value.trim();
             const category = document.getElementById('materi-category-input').value;
             const topic = document.getElementById('materi-topic-input').value.trim();
             const notes = document.getElementById('materi-notes-input').value.trim();
 
-            if (!topic) return;
+            if (!teacher || !topic) return;
 
-            materiRecords[selectedDate] = {
-                teacher: teacher || 'Tim Pengajar Caberawit',
+            if (!materiRecords[selectedDate] || materiRecords[selectedDate].topic) {
+                materiRecords[selectedDate] = {};
+            }
+
+            materiRecords[selectedDate][activeMateriCategoryId] = {
+                teacher,
                 category,
                 topic,
                 notes
             };
             saveMateriDateToCloud(selectedDate);
             toggleMateriEditForm(false);
-            renderMateriCard();
-            showToast('Materi pengajian berhasil disimpan', 'emerald');
+            renderAll();
+            showToast(`Materi & pengajar kelas ${getCategoryName(activeMateriCategoryId)} disimpan`, 'emerald');
         }
 
         function renderMateriCard() {
-            const materi = materiRecords[selectedDate];
+            if (!categories.some(c => c.id === activeMateriCategoryId) && categories.length > 0) {
+                activeMateriCategoryId = categories[0].id;
+            }
+
+            const tabsEl = document.getElementById('materi-class-tabs');
+            if (tabsEl) {
+                tabsEl.innerHTML = categories.map(cat => {
+                    const isSelected = cat.id === activeMateriCategoryId;
+                    const colorMeta = getColorMeta(cat.color);
+                    const hasData = Boolean(getClassMateri(selectedDate, cat.id)?.topic);
+                    return `
+                        <button type="button" onclick="selectMateriClass('${cat.id}')"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
+                                isSelected
+                                ? 'bg-amber-600 text-white shadow-2xs'
+                                : 'bg-white text-slate-600 border border-amber-200/80 hover:bg-amber-100/60'
+                            }">
+                            <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-white' : ''}" style="${isSelected ? '' : `background-color: ${colorMeta.hex}`}"></span>
+                            <span>${escapeHtml(cat.name)}</span>
+                            ${hasData ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-emerald-200' : 'bg-emerald-500'}" title="Sudah diisi"></span>` : ''}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const materi = getClassMateri(selectedDate, activeMateriCategoryId);
+            const classBadgeEl = document.getElementById('materi-display-class-badge');
             const catEl = document.getElementById('materi-display-category');
             const teacherEl = document.getElementById('materi-display-teacher');
             const topicEl = document.getElementById('materi-display-topic');
@@ -1308,9 +1408,16 @@
 
             if (!catEl || !topicEl) return;
 
+            const activeCat = categories.find(c => c.id === activeMateriCategoryId);
+            if (classBadgeEl && activeCat) {
+                classBadgeEl.textContent = activeCat.name;
+            }
+
             if (materi && materi.topic) {
                 catEl.textContent = materi.category || 'Materi Pengajian';
-                teacherEl.textContent = materi.teacher ? `Pengajar: ${materi.teacher}` : '';
+                teacherEl.innerHTML = materi.teacher
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Pengajar: ${escapeHtml(materi.teacher)}</span>`
+                    : '';
                 topicEl.textContent = materi.topic;
                 if (materi.notes) {
                     notesEl.textContent = materi.notes;
@@ -1320,14 +1427,14 @@
                 }
             } else {
                 catEl.textContent = 'Belum Diisi';
-                teacherEl.textContent = '';
-                topicEl.textContent = 'Belum ada catatan materi yang diinput untuk tanggal ini.';
+                teacherEl.innerHTML = `<span class="text-slate-400 italic">Pengajar belum diinput</span>`;
+                topicEl.textContent = `Belum ada catatan materi & pengajar untuk kelas ${activeCat ? activeCat.name : 'ini'} pada tanggal ini.`;
                 notesEl.classList.add('hidden');
             }
         }
 
         // =====================================================================
-        // MODAL DETAIL RIWAYAT KEHADIRAN ANAK (UNTUK ORANG TUA)
+        // MODAL DETAIL RIWAYAT KEHADIRAN ANAK
         // =====================================================================
         function openStudentDetail(studentId) {
             const student = students.find(s => s.id === studentId);
@@ -1546,7 +1653,7 @@
                 : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
 
             let html = `
-                <button onclick="setCategoryFilter('ALL')"
+                <button type="button" onclick="setCategoryFilter('ALL')"
                     class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${allBtnClass}">
                     Semua Kategori (${students.length})
                 </button>
@@ -1560,7 +1667,7 @@
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
 
                 html += `
-                    <button onclick="setCategoryFilter('${cat.id}')"
+                    <button type="button" onclick="setCategoryFilter('${cat.id}')"
                         class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${btnClass}">
                         <span class="w-2 h-2 rounded-full" style="background-color: ${getColorMeta(cat.color).hex}"></span>
                         <span>${escapeHtml(cat.name)} (${count})</span>
@@ -1573,6 +1680,9 @@
 
         function setCategoryFilter(catId) {
             activeCategoryFilter = catId;
+            if (catId !== 'ALL') {
+                activeMateriCategoryId = catId;
+            }
             renderAll();
         }
 
@@ -1660,7 +1770,6 @@
             return `
                 <div onclick="handleStudentRowClick('${student.id}')"
                     class="group px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/90 transition cursor-pointer select-none">
-                    <!-- Kiri: Ikon Status + Nama Anak + Tag Kelas & Gender -->
                     <div class="flex items-center gap-3 min-w-0">
                         <i data-lucide="${cfg.icon}" class="w-5 h-5 ${cfg.iconColor} shrink-0 transition-transform group-hover:scale-110"></i>
                         <div class="min-w-0">
@@ -1672,13 +1781,11 @@
                                     ${escapeHtml(catName)}
                                 </span>
                                 <span class="text-[11px] font-medium ${student.gender === 'L' ? 'text-emerald-600' : 'text-blue-600'}">
-                                    • ${genderLabel}
+                                    &bull; ${genderLabel}
                                 </span>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Kanan: Tombol Input Guru atau Lencana Read-Only Orang Tua -->
                     ${rightControls}
                 </div>
             `;
@@ -1715,6 +1822,7 @@
                         .sort((a, b) => a.name.localeCompare(b.name));
                     if (list.length > 0) {
                         groups.push({
+                            categoryId: cat.id,
                             title: cat.name,
                             headerStyle: `background-color: ${getColorMeta(cat.color).hex}`,
                             students: list
@@ -1726,6 +1834,7 @@
                 const femaleList = filtered.filter(s => s.gender === 'P').sort((a, b) => a.name.localeCompare(b.name));
                 if (maleList.length > 0) {
                     groups.push({
+                        categoryId: null,
                         title: 'Laki-Laki',
                         headerStyle: 'background-color: #10b981',
                         students: maleList
@@ -1733,6 +1842,7 @@
                 }
                 if (femaleList.length > 0) {
                     groups.push({
+                        categoryId: null,
                         title: 'Perempuan',
                         headerStyle: 'background-color: #3b82f6',
                         students: femaleList
@@ -1740,8 +1850,33 @@
                 }
             }
 
+            const isTeacher = currentRole === 'teacher';
+
             container.innerHTML = groups.map(grp => {
                 const hadirCount = grp.students.filter(s => dayRec[s.id] === 'hadir').length;
+                const classMateri = grp.categoryId ? getClassMateri(selectedDate, grp.categoryId) : null;
+
+                const subHeaderInfo = grp.categoryId
+                    ? `
+                    <div class="px-4 sm:px-5 py-2.5 bg-slate-50/90 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+                            <span class="font-bold text-slate-700">
+                                Pengajar: <span class="text-slate-900">${classMateri?.teacher ? escapeHtml(classMateri.teacher) : '<span class="text-slate-400 font-normal italic">Belum diisi</span>'}</span>
+                            </span>
+                            <span class="text-slate-300 hidden sm:inline">|</span>
+                            <span class="font-semibold text-amber-800 truncate">
+                                Materi: <span class="font-medium text-slate-700">${classMateri?.topic ? escapeHtml(classMateri.topic) : '<span class="text-slate-400 italic">Belum diisi</span>'}</span>
+                            </span>
+                        </div>
+                        ${isTeacher ? `
+                            <button type="button" onclick="quickEditClassMateri('${grp.categoryId}')"
+                                class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-[11px] transition shrink-0">
+                                + Input Guru & Materi
+                            </button>
+                        ` : ''}
+                    </div>`
+                    : '';
+
                 return `
                     <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                         <div style="${grp.headerStyle}" class="px-5 py-3.5 flex items-center justify-between text-white">
@@ -1750,6 +1885,7 @@
                                 ${hadirCount} / ${grp.students.length} Hadir
                             </span>
                         </div>
+                        ${subHeaderInfo}
                         <div class="divide-y divide-slate-100">
                             ${grp.students.map(s => renderStudentRow(s, dayRec[s.id])).join('')}
                         </div>
@@ -1757,11 +1893,11 @@
                 `;
             }).join('');
 
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            hydrateIcons();
         }
 
         // =====================================================================
-        // NAVIGASI HALAMAN & PANEL ADMIN (LAPORAN + KELOLA KATEGORI & MURID)
+        // NAVIGASI HALAMAN & PANEL ADMIN
         // =====================================================================
         function switchView(viewName) {
             if (viewName === 'admin' && currentRole !== 'teacher') {
@@ -1792,7 +1928,7 @@
                     setAdminTab('report');
                 }
             }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            hydrateIcons();
         }
 
         function setAdminTab(tabName) {
@@ -1816,10 +1952,9 @@
                     reportTabBtn.className = 'admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left';
                 }
             }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            hydrateIcons();
         }
 
-        // Render Daftar Kategori Kelas pada Sidebar Kiri Panel Admin (Sesuai Screenshot)
         function renderAdminSidebar() {
             const container = document.getElementById('admin-category-sidebar-list');
             const countLabel = document.getElementById('sidebar-category-count');
@@ -1849,9 +1984,6 @@
             }).join('');
         }
 
-        // =====================================================================
-        // HALAMAN KELOLA KATEGORI & MURID (SESUAI SCREENSHOT TERBARU)
-        // =====================================================================
         function openManageCategory(categoryId) {
             const cat = categories.find(c => c.id === categoryId) || categories[0];
             if (!cat) return;
@@ -1906,7 +2038,7 @@
                 `).join('');
             }
 
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            hydrateIcons();
         }
 
         function handleAddStudentToCategory(e) {
@@ -1989,9 +2121,6 @@
             );
         }
 
-        // =====================================================================
-        // TAMBAH, EDIT & HAPUS KATEGORI KELAS
-        // =====================================================================
         function renderCategoryColorPicker() {
             const container = document.getElementById('category-color-options');
             if (!container) return;
@@ -2009,7 +2138,7 @@
                     </button>
                 `;
             }).join('');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            hydrateIcons();
         }
 
         function selectCategoryColor(colorId) {
@@ -2159,16 +2288,19 @@
             container.innerHTML = categories.map(cat => {
                 const colorMeta = getColorMeta(cat.color);
                 const catStudents = students.filter(s => s.categoryId === cat.id);
+                const classMat = getClassMateri(selectedDate, cat.id);
 
                 return `
                     <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
-                        <div class="flex items-center justify-between pb-3 border-b-2" style="border-color: ${colorMeta.hex}">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2" style="border-color: ${colorMeta.hex}">
                             <div>
                                 <h3 class="text-lg sm:text-xl font-extrabold" style="color: ${colorMeta.hex}">${escapeHtml(cat.name)}</h3>
-                                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">Total: ${catStudents.length} orang</p>
+                                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">
+                                    Total: ${catStudents.length} orang &bull; Pengajar: <span class="font-semibold text-slate-700">${classMat?.teacher ? escapeHtml(classMat.teacher) : 'Belum diisi'}</span>
+                                </p>
                             </div>
-                            <button onclick="openManageCategory('${cat.id}')"
-                                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                            <button type="button" onclick="openManageCategory('${cat.id}')"
+                                class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                                 Kelola Murid
                             </button>
                         </div>
@@ -2183,13 +2315,14 @@
         // =====================================================================
         function exportToCSV() {
             const dayRec = getDayRecord();
-            const materi = materiRecords[selectedDate];
-            const headers = ['No', 'Nama Santri', 'Jenis Kelamin', 'Kategori Kelas', 'Status Kehadiran', 'Tanggal', 'Materi Pengajian'];
+            const headers = ['No', 'Nama Santri', 'Jenis Kelamin', 'Kategori Kelas', 'Status Kehadiran', 'Tanggal', 'Guru Pengajar Kelas', 'Materi Kelas'];
             const rows = students.map((s, idx) => {
                 const st = dayRec[s.id] || 'alfa';
                 const statusText = st === 'hadir' ? 'Hadir' : st === 'izin' ? 'Izin' : st === 'sakit' ? 'Sakit' : 'Alfa';
                 const genderText = s.gender === 'L' ? 'Laki-Laki' : 'Perempuan';
-                const topicText = materi?.topic || '-';
+                const classMat = getClassMateri(selectedDate, s.categoryId);
+                const teacherText = classMat?.teacher || '-';
+                const topicText = classMat?.topic || '-';
                 return [
                     idx + 1,
                     `"${s.name.replace(/"/g, '""')}"`,
@@ -2197,6 +2330,7 @@
                     `"${getCategoryName(s.categoryId).replace(/"/g, '""')}"`,
                     statusText,
                     selectedDate,
+                    `"${teacherText.replace(/"/g, '""')}"`,
                     `"${topicText.replace(/"/g, '""')}"`
                 ].join(',');
             });
@@ -2330,6 +2464,8 @@
             closePinModal,
             handlePinSubmit,
             switchRole,
+            selectMateriClass,
+            quickEditClassMateri,
             toggleMateriEditForm,
             handleSaveMateri,
             openStudentDetail,
@@ -2364,7 +2500,7 @@
             mobileNavTo
         });
 
-        // Jalankan inisialisasi UI seketika saat modul dieksekusi
+        // Jalankan inisialisasi UI seketika
         function bootstrapApp() {
             const hasSaved = loadLocalBackup();
             if (!hasSaved) {
@@ -2377,7 +2513,11 @@
             initCloudSync();
         }
 
-        bootstrapApp();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapApp);
+        } else {
+            bootstrapApp();
+        }
     </script>
 </body>
 </html>
