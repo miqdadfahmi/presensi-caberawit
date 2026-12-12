@@ -129,7 +129,7 @@
                 <div>
                     <p class="text-xs sm:text-sm font-bold text-sky-950">Tampilan Laporan Orang Tua / Wali Santri</p>
                     <p class="text-[11px] sm:text-xs text-sky-800 mt-0.5 leading-relaxed">
-                        Anda dapat memantau kehadiran harian, guru pengajar, dan materi pengajian tiap kelas. Ketuk nama anak untuk melihat riwayat kehadirannya.
+                        Anda dapat memantau kehadiran harian, guru pengajar, dan materi pengajian tiap kelas. Ketuk nama anak untuk melihat riwayat & persentase kehadirannya.
                     </p>
                 </div>
             </div>
@@ -171,7 +171,7 @@
         </section>
 
         <!-- =================================================================
-             KARTU MATERI & PENGAJAR PER KELAS HARI INI
+             KARTU MATERI & PENGAJAR PER KELAS HARI INI (TEMA BIRU)
              ================================================================= -->
         <section id="section-materi" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-4 sm:px-5 py-3 flex items-center justify-between gap-2 text-white">
@@ -245,7 +245,7 @@
             </form>
         </section>
 
-        <!-- Kartu Ringkasan Progres Melingkar (2 Kartu Utama: Laki-Laki & Perempuan) -->
+        <!-- Kartu Ringkasan Progres Melingkar (2 Kartu Utama: Laki-Laki & Perempuan + Total) -->
         <section class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
             <!-- Kartu Laki-Laki -->
             <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 shadow-xs flex flex-col items-center justify-center text-center transition hover:shadow-md">
@@ -350,7 +350,7 @@
     </main>
 
     <!-- =====================================================================
-         HALAMAN 2: PANEL ADMIN (LAPORAN & KELOLA KATEGORI & MURID)
+         HALAMAN 2: PANEL ADMIN (LAPORAN HARIAN, REKAP BULANAN & KELOLA KELAS)
          ===================================================================== -->
     <section id="view-admin" class="hidden flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto animate-fade-in">
         <!-- Sidebar Kiri Panel Admin -->
@@ -359,7 +359,13 @@
                 <button type="button" id="admin-tab-report" onclick="setAdminTab('report')"
                     class="admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left">
                     <i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-600 shrink-0"></i>
-                    <span>Laporan Kehadiran</span>
+                    <span>Laporan Harian</span>
+                </button>
+
+                <button type="button" id="admin-tab-monthly" onclick="setAdminTab('monthly')"
+                    class="admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left">
+                    <i data-lucide="calendar-range" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                    <span>Rekap Bulanan (%)</span>
                 </button>
 
                 <button type="button" id="admin-tab-add-category" onclick="openCategoryModal()"
@@ -384,7 +390,11 @@
             <div class="hidden lg:block mt-8 pt-4 border-t border-slate-100 space-y-2">
                 <button type="button" onclick="exportToCSV()" class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition flex items-center justify-center gap-1.5">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                    <span>Unduh Rekap CSV</span>
+                    <span>Unduh CSV Harian</span>
+                </button>
+                <button type="button" onclick="exportMonthlyToCSV()" class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Unduh Rekap Bulanan</span>
                 </button>
                 <button type="button" onclick="switchView('attendance')" class="w-full px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
@@ -396,11 +406,11 @@
         <!-- Konten Utama Panel Admin -->
         <div class="flex-1 p-3 sm:p-6 lg:p-8 space-y-6 bg-[#f8fafc] min-w-0">
 
-            <!-- SUB-VIEW A: LAPORAN KEHADIRAN -->
+            <!-- SUB-VIEW A: LAPORAN KEHADIRAN HARIAN -->
             <div id="admin-content-report" class="space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Laporan Kehadiran</h2>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Laporan Kehadiran Harian</h2>
                         <p id="admin-report-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Rekapitulasi status santri caberawit</p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -418,7 +428,75 @@
                 </div>
             </div>
 
-            <!-- SUB-VIEW B: KELOLA KATEGORI & MURID -->
+            <!-- SUB-VIEW B: REKAP AKUMULASI BULANAN (%) -->
+            <div id="admin-content-monthly" class="hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Rekap Akumulasi Bulanan</h2>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800">Otomatis</span>
+                        </div>
+                        <p id="monthly-report-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Akumulasi persentase kehadiran seluruh kelas dalam 1 bulan</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="month" id="monthly-report-picker" onchange="handleMonthChange(this.value)"
+                            class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="button" onclick="exportMonthlyToCSV()"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-xs flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Unduh Rekap Bulan (CSV)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Ringkasan Akumulasi Semua Kelas di Bulan Terpilih -->
+                <div id="monthly-overall-summary-container">
+                    <!-- Diisi dinamis oleh JS -->
+                </div>
+
+                <!-- Kartu Persentase Per Kategori Kelas -->
+                <div class="space-y-3">
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-800">Persentase Kehadiran Per Kelas</h3>
+                    <div id="monthly-class-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Diisi dinamis oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Tabel Rincian Persentase Per Santri dalam Bulan Terpilih -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">Rincian Persentase Per Santri</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Dihitung otomatis dari seluruh hari pengajian yang tercatat pada bulan ini</p>
+                        </div>
+                        <select id="monthly-student-filter-class" onchange="renderMonthlyReport()"
+                            class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 focus:outline-none">
+                            <option value="ALL">Semua Kelas</option>
+                        </select>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 px-4">No</th>
+                                    <th class="py-3 px-4">Nama Santri</th>
+                                    <th class="py-3 px-4">Kelas</th>
+                                    <th class="py-3 px-3 text-center text-emerald-700">Hadir</th>
+                                    <th class="py-3 px-3 text-center text-amber-700">Izin</th>
+                                    <th class="py-3 px-3 text-center text-sky-700">Sakit</th>
+                                    <th class="py-3 px-3 text-center text-rose-700">Alfa</th>
+                                    <th class="py-3 px-4 text-right text-blue-700">Persentase (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthly-student-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <!-- Diisi dinamis oleh JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW C: KELOLA KATEGORI & MURID -->
             <div id="admin-content-manage-category" class="hidden">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 lg:p-7 shadow-xs space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -622,7 +700,16 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-4 gap-2 my-4 text-center">
+            <!-- Persentase Akumulasi Kehadiran Anak -->
+            <div class="mt-4 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 block">Persentase Kehadiran</span>
+                    <span id="detail-student-sessions" class="text-xs text-slate-600 font-medium">Dari 0 pertemuan tercatat</span>
+                </div>
+                <span id="detail-student-pct" class="text-2xl font-extrabold text-blue-700">0%</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 my-3.5 text-center">
                 <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100">
                     <span id="detail-stat-hadir" class="block text-base font-extrabold text-emerald-700">0</span>
                     <span class="text-[11px] font-semibold text-emerald-600">Hadir</span>
@@ -643,7 +730,7 @@
 
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Riwayat Catatan Pertemuan</h4>
-                <div id="detail-history-list" class="max-h-52 overflow-y-auto space-y-2 pr-1"></div>
+                <div id="detail-history-list" class="max-h-48 overflow-y-auto space-y-2 pr-1"></div>
             </div>
 
             <button type="button" onclick="closeStudentDetail()" class="mt-5 w-full py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
@@ -698,6 +785,7 @@
             'layout-grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
             'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
             'calendar-days': '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+            'calendar-range': '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/>',
             'chevron-left': '<path d="m15 18-6-6 6-6"/>',
             'chevron-right': '<path d="m9 18 6-6-6-6"/>',
             'check-check': '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
@@ -837,6 +925,7 @@
         let attendanceRecords = {};
         let materiRecords = {};
         let selectedDate = getTodayStr();
+        let selectedMonth = selectedDate.slice(0, 7);
         let activeCategoryFilter = 'ALL';
         let activeMateriCategoryId = 'cat_paud';
         let groupingMode = 'category';
@@ -922,25 +1011,21 @@
                 [today]: {
                     'cat_paud': {
                         teacher: 'Ustadzah Rahma & Ustadzah Nisa',
-                        category: 'Hafalan Doa & Surat Pendek',
                         topic: 'Doa Sebelum & Sesudah Makan + Tepuk Islami',
                         notes: 'Santri PAUD/TK mempraktikkan doa makan dengan gerakan ceria dan adab cuci tangan.'
                     },
                     'cat_sd12': {
                         teacher: 'Ustadz Ahmad Fauzi',
-                        category: "Al-Qur'an / Tilawati / Iqro",
                         topic: 'Iqro Jilid 2–3 & Hafalan Surat Al-Kautsar',
                         notes: 'Mohon Ayah/Bunda menyimak bacaan panjang-pendek (mad) di rumah.'
                     },
                     'cat_sd34': {
                         teacher: 'Ustadz Ridwan Hakim',
-                        category: 'Ibadah Praktis (Wudhu & Sholat)',
                         topic: 'Bacaan Ruku, I’tidal, dan Sujud dalam Sholat',
                         notes: 'Latihan tuma’ninah saat perpindahan gerakan sholat berjamaah.'
                     },
                     'cat_sd56': {
                         teacher: 'Ustadz Salman Al-Farisi',
-                        category: 'Akhlak & Adab Islami',
                         topic: 'Hafalan Surat Al-Fil (Ayat 1–5) & Adab Pergaulan',
                         notes: 'Setoran hafalan ayat 1–5 lancar, pertemuan depan lanjut tadabbur artinya.'
                     }
@@ -948,7 +1033,6 @@
                 [yesterday]: {
                     'cat_paud': {
                         teacher: 'Ustadzah Rahma',
-                        category: 'Kisah Nabi & Sirah',
                         topic: 'Kisah Kelahiran Nabi Muhammad SAW',
                         notes: 'Anak-anak mendengarkan kisah pasukan gajah dengan antusias.'
                     }
@@ -1427,12 +1511,19 @@
             const sortedDates = Object.keys(attendanceRecords).sort().reverse();
 
             sortedDates.forEach(dateKey => {
-                const st = attendanceRecords[dateKey]?.[studentId];
-                if (st && stats[st] !== undefined) {
+                const dayData = attendanceRecords[dateKey];
+                if (!dayData || Object.keys(dayData).length === 0) return;
+                const st = dayData[studentId] || 'alfa';
+                if (stats[st] !== undefined) {
                     stats[st]++;
                     historyItems.push({ dateKey, status: st });
                 }
             });
+
+            const totalSessions = historyItems.length;
+            const pct = totalSessions > 0 ? Math.round((stats.hadir / totalSessions) * 100) : 0;
+            document.getElementById('detail-student-pct').textContent = `${pct}%`;
+            document.getElementById('detail-student-sessions').textContent = `Dari ${totalSessions} pertemuan tercatat`;
 
             document.getElementById('detail-stat-hadir').textContent = stats.hadir;
             document.getElementById('detail-stat-izin').textContent = stats.izin;
@@ -1467,7 +1558,7 @@
         }
 
         // =====================================================================
-        // PENGELOLA TANGGAL HARIAN
+        // PENGELOLA TANGGAL HARIAN & BULANAN
         // =====================================================================
         function formatIndonesianDate(dateStr) {
             const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -1481,21 +1572,39 @@
             return `${days[dateObj.getDay()]}, ${d} ${months[m - 1]} ${y}${isToday ? ' • Hari Ini' : ''}`;
         }
 
+        function formatIndonesianMonth(monthStr) {
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const [y, m] = monthStr.split('-').map(Number);
+            return `${months[m - 1]} ${y}`;
+        }
+
         function syncDateInputs() {
             const mainPicker = document.getElementById('attendance-date-picker');
             const adminPicker = document.getElementById('admin-date-picker');
+            const monthPicker = document.getElementById('monthly-report-picker');
             const label = document.getElementById('display-date-label');
             if (mainPicker) mainPicker.value = selectedDate;
             if (adminPicker) adminPicker.value = selectedDate;
+            if (monthPicker) monthPicker.value = selectedMonth;
             if (label) label.textContent = formatIndonesianDate(selectedDate);
         }
 
         function handleDateChange(newDate) {
             if (!newDate) return;
             selectedDate = newDate;
+            selectedMonth = newDate.slice(0, 7);
             toggleMateriEditForm(false);
             syncDateInputs();
             renderAll();
+        }
+
+        function handleMonthChange(newMonth) {
+            if (!newMonth) return;
+            selectedMonth = newMonth;
+            renderMonthlyReport();
         }
 
         function changeDate(deltaDays) {
@@ -1505,6 +1614,7 @@
             const offset = dt.getTimezoneOffset();
             const local = new Date(dt.getTime() - (offset * 60 * 1000));
             selectedDate = local.toISOString().split('T')[0];
+            selectedMonth = selectedDate.slice(0, 7);
             toggleMateriEditForm(false);
             syncDateInputs();
             renderAll();
@@ -1512,6 +1622,7 @@
 
         function setToday() {
             selectedDate = getTodayStr();
+            selectedMonth = selectedDate.slice(0, 7);
             toggleMateriEditForm(false);
             syncDateInputs();
             renderAll();
@@ -1569,7 +1680,7 @@
         }
 
         // =====================================================================
-        // KALKULASI & RENDER RINGKASAN MELINGKAR
+        // KALKULASI & RENDER RINGKASAN MELINGKAR HARIAN
         // =====================================================================
         function updateCircularSummary() {
             const dayRec = getDayRecord();
@@ -1902,6 +2013,8 @@
                 renderAdminSidebar();
                 if (activeAdminView === 'manage' && selectedManageCategoryId) {
                     openManageCategory(selectedManageCategoryId);
+                } else if (activeAdminView === 'monthly') {
+                    setAdminTab('monthly');
                 } else {
                     setAdminTab('report');
                 }
@@ -1912,23 +2025,26 @@
         function setAdminTab(tabName) {
             activeAdminView = tabName;
             const reportDiv = document.getElementById('admin-content-report');
+            const monthlyDiv = document.getElementById('admin-content-monthly');
             const manageDiv = document.getElementById('admin-content-manage-category');
             const reportTabBtn = document.getElementById('admin-tab-report');
+            const monthlyTabBtn = document.getElementById('admin-tab-monthly');
 
+            const activeCls = 'admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left';
+            const inactiveCls = 'admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left';
+
+            if (reportTabBtn) reportTabBtn.className = tabName === 'report' ? activeCls : inactiveCls;
+            if (monthlyTabBtn) monthlyTabBtn.className = tabName === 'monthly' ? activeCls : inactiveCls;
+
+            reportDiv.classList.toggle('hidden', tabName !== 'report');
+            monthlyDiv.classList.toggle('hidden', tabName !== 'monthly');
+            manageDiv.classList.toggle('hidden', tabName !== 'manage');
+
+            renderAdminSidebar();
             if (tabName === 'report') {
-                reportDiv.classList.remove('hidden');
-                manageDiv.classList.add('hidden');
-                if (reportTabBtn) {
-                    reportTabBtn.className = 'admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left';
-                }
-                renderAdminSidebar();
                 renderAdminReport();
-            } else {
-                reportDiv.classList.add('hidden');
-                manageDiv.classList.remove('hidden');
-                if (reportTabBtn) {
-                    reportTabBtn.className = 'admin-nav-item px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 flex items-center gap-2.5 whitespace-nowrap transition text-left';
-                }
+            } else if (tabName === 'monthly') {
+                renderMonthlyReport();
             }
             hydrateIcons();
         }
@@ -2210,7 +2326,7 @@
         }
 
         // =====================================================================
-        // RENDER LAPORAN KEHADIRAN 4 KOLOM PER KATEGORI KELAS
+        // RENDER LAPORAN KEHADIRAN HARIAN 4 KOLOM PER KATEGORI KELAS
         // =====================================================================
         function build4StatusColumnsHTML(studentGroup, dayRec) {
             const total = studentGroup.length;
@@ -2289,7 +2405,217 @@
         }
 
         // =====================================================================
-        // UTILITAS EKSPOR CSV, MODAL KONFIRMASI, TOAST & NAVIGASI HP
+        // KALKULASI & RENDER REKAP AKUMULASI BULANAN (%)
+        // =====================================================================
+        function getMonthlyStats(monthKey) {
+            const activeDates = Object.keys(attendanceRecords)
+                .filter(d => d.startsWith(monthKey) && Object.keys(attendanceRecords[d] || {}).length > 0)
+                .sort();
+
+            const sessionCount = activeDates.length;
+            let totalHadir = 0, totalIzin = 0, totalSakit = 0, totalAlfa = 0;
+
+            const studentStats = students.map(s => {
+                let hadir = 0, izin = 0, sakit = 0, alfa = 0;
+                activeDates.forEach(dateKey => {
+                    const st = attendanceRecords[dateKey]?.[s.id] || 'alfa';
+                    if (st === 'hadir') hadir++;
+                    else if (st === 'izin') izin++;
+                    else if (st === 'sakit') sakit++;
+                    else alfa++;
+                });
+
+                totalHadir += hadir;
+                totalIzin += izin;
+                totalSakit += sakit;
+                totalAlfa += alfa;
+
+                const pct = sessionCount > 0 ? Math.round((hadir / sessionCount) * 100) : 0;
+                return { ...s, hadir, izin, sakit, alfa, pct };
+            });
+
+            const classStats = categories.map(cat => {
+                const members = studentStats.filter(st => st.categoryId === cat.id);
+                const cHadir = members.reduce((acc, m) => acc + m.hadir, 0);
+                const cIzin = members.reduce((acc, m) => acc + m.izin, 0);
+                const cSakit = members.reduce((acc, m) => acc + m.sakit, 0);
+                const cAlfa = members.reduce((acc, m) => acc + m.alfa, 0);
+                const maxPossible = members.length * sessionCount;
+                const pct = maxPossible > 0 ? Math.round((cHadir / maxPossible) * 100) : 0;
+
+                return {
+                    ...cat,
+                    memberCount: members.length,
+                    hadir: cHadir,
+                    izin: cIzin,
+                    sakit: cSakit,
+                    alfa: cAlfa,
+                    pct
+                };
+            });
+
+            const overallPossible = students.length * sessionCount;
+            const overallPct = overallPossible > 0 ? Math.round((totalHadir / overallPossible) * 100) : 0;
+
+            return {
+                monthKey,
+                sessionCount,
+                activeDates,
+                overallPct,
+                totalHadir,
+                totalIzin,
+                totalSakit,
+                totalAlfa,
+                classStats,
+                studentStats
+            };
+        }
+
+        function renderMonthlyReport() {
+            const monthPicker = document.getElementById('monthly-report-picker');
+            if (monthPicker && monthPicker.value !== selectedMonth) {
+                monthPicker.value = selectedMonth;
+            }
+
+            const data = getMonthlyStats(selectedMonth);
+            const monthLabel = formatIndonesianMonth(selectedMonth);
+
+            const subtitleEl = document.getElementById('monthly-report-subtitle');
+            if (subtitleEl) {
+                subtitleEl.textContent = `Periode: ${monthLabel} • Total ${data.sessionCount} Hari Pengajian Tercatat`;
+            }
+
+            // 1. Kartu Ringkasan Keseluruhan Semua Kelas
+            const overallContainer = document.getElementById('monthly-overall-summary-container');
+            if (overallContainer) {
+                const circumference = 251.2;
+                const offset = circumference - (data.overallPct / 100) * circumference;
+
+                overallContainer.innerHTML = `
+                    <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col sm:flex-row items-center justify-between gap-5">
+                        <div class="flex items-center gap-4 sm:gap-5">
+                            <div class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0">
+                                <svg class="w-full h-full" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="9"></circle>
+                                    <circle class="ring-progress" cx="50" cy="50" r="40" fill="none"
+                                        stroke="#ffffff" stroke-width="9" stroke-linecap="round"
+                                        stroke-dasharray="251.2" stroke-dashoffset="${offset}"></circle>
+                                </svg>
+                                <span class="absolute text-lg sm:text-2xl font-extrabold text-white">${data.overallPct}%</span>
+                            </div>
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+                                    Akumulasi Semua Kelas
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-extrabold mt-1.5">Kehadiran Bulan ${escapeHtml(monthLabel)}</h3>
+                                <p class="text-xs sm:text-sm text-blue-100 mt-0.5">
+                                    ${data.sessionCount} pertemuan &bull; ${students.length} total santri terdaftar
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 w-full sm:w-auto text-center">
+                            <div class="bg-white/15 backdrop-blur-xs rounded-xl px-3 py-2.5">
+                                <span class="block text-base sm:text-lg font-extrabold">${data.totalHadir}</span>
+                                <span class="text-[11px] text-blue-100 font-semibold">Hadir</span>
+                            </div>
+                            <div class="bg-white/15 backdrop-blur-xs rounded-xl px-3 py-2.5">
+                                <span class="block text-base sm:text-lg font-extrabold">${data.totalIzin}</span>
+                                <span class="text-[11px] text-blue-100 font-semibold">Izin</span>
+                            </div>
+                            <div class="bg-white/15 backdrop-blur-xs rounded-xl px-3 py-2.5">
+                                <span class="block text-base sm:text-lg font-extrabold">${data.totalSakit}</span>
+                                <span class="text-[11px] text-blue-100 font-semibold">Sakit</span>
+                            </div>
+                            <div class="bg-white/15 backdrop-blur-xs rounded-xl px-3 py-2.5">
+                                <span class="block text-base sm:text-lg font-extrabold">${data.totalAlfa}</span>
+                                <span class="text-[11px] text-blue-100 font-semibold">Alfa</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Kartu Persentase Per Kategori Kelas
+            const classCardsEl = document.getElementById('monthly-class-cards-container');
+            if (classCardsEl) {
+                classCardsEl.innerHTML = data.classStats.map(cls => {
+                    const colorMeta = getColorMeta(cls.color);
+                    return `
+                        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${colorMeta.hex}"></span>
+                                    <div>
+                                        <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(cls.name)}</h4>
+                                        <p class="text-[11px] text-slate-500 font-medium">${cls.memberCount} santri &bull; ${data.sessionCount} pertemuan</p>
+                                    </div>
+                                </div>
+                                <span class="text-xl sm:text-2xl font-extrabold" style="color: ${colorMeta.hex}">${cls.pct}%</span>
+                            </div>
+
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-500" style="width: ${cls.pct}%; background-color: ${colorMeta.hex}"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 pt-0.5">
+                                <span class="text-emerald-700">Hadir: ${cls.hadir}</span>
+                                <span class="text-amber-700">Izin: ${cls.izin}</span>
+                                <span class="text-sky-700">Sakit: ${cls.sakit}</span>
+                                <span class="text-rose-700">Alfa: ${cls.alfa}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 3. Filter Dropdown & Tabel Rincian Per Santri
+            const filterSelect = document.getElementById('monthly-student-filter-class');
+            if (filterSelect) {
+                const prevVal = filterSelect.value || 'ALL';
+                filterSelect.innerHTML = `<option value="ALL">Semua Kelas (${students.length})</option>` +
+                    categories.map(c => `<option value="${c.id}" ${prevVal === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+            }
+
+            const selectedClassFilter = filterSelect ? filterSelect.value : 'ALL';
+            const filteredRows = data.studentStats
+                .filter(st => selectedClassFilter === 'ALL' || st.categoryId === selectedClassFilter)
+                .sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
+
+            const tbody = document.getElementById('monthly-student-table-body');
+            if (tbody) {
+                if (filteredRows.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">Tidak ada data santri.</td></tr>`;
+                } else {
+                    tbody.innerHTML = filteredRows.map((st, idx) => {
+                        const badgeColor = st.pct >= 80
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : st.pct >= 50
+                                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                : 'bg-rose-50 text-rose-700 border-rose-200';
+                        return `
+                            <tr class="hover:bg-slate-50/90 transition">
+                                <td class="py-3 px-4 font-semibold text-slate-400">${idx + 1}</td>
+                                <td class="py-3 px-4 font-bold text-slate-800">${escapeHtml(st.name)}</td>
+                                <td class="py-3 px-4 text-xs font-semibold text-slate-500">${escapeHtml(getCategoryName(st.categoryId))}</td>
+                                <td class="py-3 px-3 text-center font-bold text-emerald-600">${st.hadir}</td>
+                                <td class="py-3 px-3 text-center font-semibold text-amber-600">${st.izin}</td>
+                                <td class="py-3 px-3 text-center font-semibold text-sky-600">${st.sakit}</td>
+                                <td class="py-3 px-3 text-center font-semibold text-rose-600">${st.alfa}</td>
+                                <td class="py-3 px-4 text-right">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${badgeColor}">
+                                        ${st.pct}%
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        // =====================================================================
+        // UTILITAS EKSPOR CSV (HARIAN & BULANAN), MODAL KONFIRMASI, TOAST & NAVIGASI HP
         // =====================================================================
         function exportToCSV() {
             const dayRec = getDayRecord();
@@ -2318,12 +2644,47 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `Presensi_Caberawit_${selectedDate}.csv`;
+            link.download = `Presensi_Harian_Caberawit_${selectedDate}.csv`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            showToast('File CSV berhasil diunduh', 'emerald');
+            showToast('File CSV Harian berhasil diunduh', 'emerald');
+        }
+
+        function exportMonthlyToCSV() {
+            const data = getMonthlyStats(selectedMonth);
+            const headers = ['No', 'Nama Santri', 'Jenis Kelamin', 'Kategori Kelas', 'Bulan', 'Jumlah Pertemuan', 'Hadir', 'Izin', 'Sakit', 'Alfa', 'Persentase Kehadiran (%)'];
+            const rows = data.studentStats
+                .sort((a, b) => getCategoryName(a.categoryId).localeCompare(getCategoryName(b.categoryId)) || a.name.localeCompare(b.name))
+                .map((s, idx) => {
+                    const genderText = s.gender === 'L' ? 'Laki-Laki' : 'Perempuan';
+                    return [
+                        idx + 1,
+                        `"${s.name.replace(/"/g, '""')}"`,
+                        genderText,
+                        `"${getCategoryName(s.categoryId).replace(/"/g, '""')}"`,
+                        selectedMonth,
+                        data.sessionCount,
+                        s.hadir,
+                        s.izin,
+                        s.sakit,
+                        s.alfa,
+                        `${s.pct}%`
+                    ].join(',');
+                });
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Rekap_Bulanan_Caberawit_${selectedMonth}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(`Rekap CSV Bulan ${formatIndonesianMonth(selectedMonth)} diunduh`, 'blue');
         }
 
         function confirmResetDemoData() {
@@ -2431,6 +2792,7 @@
             if (!document.getElementById('view-admin').classList.contains('hidden')) {
                 renderAdminSidebar();
                 if (activeAdminView === 'report') renderAdminReport();
+                else if (activeAdminView === 'monthly') renderMonthlyReport();
                 else if (selectedManageCategoryId) openManageCategory(selectedManageCategoryId);
             }
             hydrateIcons();
@@ -2449,6 +2811,7 @@
             openStudentDetail,
             closeStudentDetail,
             handleDateChange,
+            handleMonthChange,
             changeDate,
             setToday,
             setAttendanceStatus,
@@ -2473,8 +2836,10 @@
             handleSaveCategory,
             deleteCurrentCategory,
             renderAdminReport,
+            renderMonthlyReport,
             confirmResetDemoData,
             exportToCSV,
+            exportMonthlyToCSV,
             mobileNavTo
         });
 
